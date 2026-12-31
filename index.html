@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>DompetKu — Dashboard Keuangan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">D</span><span>DompetKu</span></div>
+      <div class="side-label">MENU UTAMA</div>
+      <a class="nav active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav" href="#transactions">⇄ <span>Transaksi</span></a>
+      <a class="nav" href="#budgets">◷ <span>Anggaran</span></a>
+      <div class="side-note"><div class="note-icon">✦</div><b>Catat dengan rutin</b><p>Pantau pemasukan dan pengeluaran agar keuangan lebih terarah.</p></div>
+      <div class="side-bottom">Data tersimpan di perangkat ini</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">RINGKASAN KEUANGAN</div><h1>Dashboard</h1><p class="sub" id="today"></p></div>
+        <div class="top-actions"><button class="btn ghost" id="exportBtn">↓ Ekspor CSV</button><button class="btn primary" id="addTop">＋ Tambah transaksi</button></div>
+      </header>
+
+      <section class="summary-grid">
+        <article class="stat-card balance-card"><div class="stat-head"><span>Saldo saat ini</span><span class="stat-icon">◈</span></div><div class="stat-value" id="balance">Rp0</div><div class="stat-foot">Total pemasukan dikurangi pengeluaran</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Total pemasukan</span><span class="stat-icon green">↗</span></div><div class="stat-value" id="income">Rp0</div><div class="stat-foot">Seluruh penambahan dana</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Total pengeluaran</span><span class="stat-icon red">↘</span></div><div class="stat-value" id="expense">Rp0</div><div class="stat-foot">Seluruh dana yang digunakan</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Jumlah transaksi</span><span class="stat-icon purple">≋</span></div><div class="stat-value" id="count">0</div><div class="stat-foot">Transaksi yang tercatat</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h2>Arus kas</h2><p>Perbandingan pemasukan dan pengeluaran</p></div><select id="chartPeriod" aria-label="Periode grafik"><option value="all">Semua waktu</option><option value="month">Bulan ini</option><option value="year">Tahun ini</option></select></div>
+          <div class="chart-legend"><span><i class="dot income-dot"></i>Pemasukan</span><span><i class="dot expense-dot"></i>Pengeluaran</span></div>
+          <div class="chart" id="chart"><div class="empty-chart">Belum ada data transaksi.</div></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Pengeluaran terbesar</h2><p>Berdasarkan kategori</p></div></div>
+          <div id="categoryBreakdown" class="breakdown"><div class="empty">Belum ada pengeluaran.</div></div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transaction-heading"><div><h2>Transaksi terbaru</h2><p>Riwayat pemasukan dan pengeluaran</p></div><button class="btn primary" id="addInline">＋ Tambah transaksi</button></div>
+        <div class="filters"><input id="search" placeholder="Cari transaksi..." type="search"><select id="typeFilter"><option value="all">Semua jenis</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select><select id="monthFilter"><option value="all">Semua tanggal</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>TRANSAKSI</th><th>KATEGORI</th><th>TANGGAL</th><th>JENIS</th><th class="right">JUMLAH</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+        <div class="empty table-empty" id="noTransactions">Belum ada transaksi. Tambahkan transaksi pertamamu.</div>
+      </section>
+
+      <section class="panel budget-panel" id="budgets">
+        <div class="panel-heading"><div><h2>Ringkasan anggaran</h2><p>Atur batas pengeluaran bulananmu</p></div><button class="btn ghost" id="budgetBtn">Atur anggaran</button></div>
+        <div class="budget-row"><div><b>Anggaran bulanan</b><small id="budgetCaption">Belum ditentukan</small></div><div class="budget-total" id="budgetTotal">Rp0</div></div>
+        <div class="progress"><span id="budgetProgress"></span></div><div class="budget-foot" id="budgetFoot">Tentukan anggaran untuk mulai memantau pengeluaran.</div>
+      </section>
+      <footer>DompetKu · Dashboard keuangan pribadi <span>Data disimpan secara lokal di browser.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="transactionDialog">
+    <form id="transactionForm">
+      <div class="dialog-head"><div><div class="eyebrow">CATAT KEUANGAN</div><h2 id="dialogTitle">Tambah transaksi</h2></div><button type="button" class="close" data-close>×</button></div>
+      <label>Jenis transaksi<select id="txType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label>
+      <label>Nama transaksi<input id="txName" required maxlength="70" placeholder="Contoh: Belanja bulanan"></label>
+      <div class="form-row"><label>Jumlah (Rp)<input id="txAmount" required type="number" min="1" step="1" placeholder="50000"></label><label>Tanggal<input id="txDate" required type="date"></label></div>
+      <label>Kategori<select id="txCategory"></select></label>
+      <label>Catatan (opsional)<textarea id="txNote" rows="2" placeholder="Tambahkan catatan..."></textarea></label>
+      <div class="dialog-actions"><button type="button" class="btn ghost" data-close>Batal</button><button class="btn primary" type="submit">Simpan transaksi</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="budgetDialog">
+    <form id="budgetForm"><div class="dialog-head"><div><div class="eyebrow">PERENCANAAN</div><h2>Anggaran bulanan</h2></div><button type="button" class="close" data-close>×</button></div>
+      <label>Batas pengeluaran per bulan (Rp)<input id="budgetInput" type="number" min="0" step="1000" placeholder="Contoh: 3000000"></label>
+      <div class="dialog-actions"><button type="button" class="btn ghost" data-close>Batal</button><button class="btn primary">Simpan anggaran</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
