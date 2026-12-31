@@ -94,6 +94,32 @@ body{color:#fff}
   color:#fff!important;
 }
 
+
+/* Semua kotak memakai efek kaca biru transparan seperti contoh Saldo */
+.main .stat-card,
+.main .panel,
+.main .topbar>div:first-child,
+#budgets .budget-row,
+#savings .savings-stats{
+  background:rgba(255,255,255,.18)!important;
+  border:1px solid rgba(255,255,255,.30)!important;
+  border-radius:13px;
+  box-shadow:0 4px 18px rgba(12,28,58,.10)!important;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.main .stat-card:nth-child(3),
+.main .stat-card:nth-child(4){
+  background:rgba(255,255,255,.18)!important;
+  border-color:rgba(255,255,255,.30)!important;
+}
+.main .balance-card{
+  background:rgba(255,255,255,.18)!important;
+  border-color:rgba(255,255,255,.30)!important;
+}
+#budgets .budget-row{padding:18px 19px}
+#savings .savings-stats{padding:18px 19px}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar"><div class="brand"><span class="brand-mark">D</span>DompetKu</div><div class="side-label">MENU UTAMA</div>
