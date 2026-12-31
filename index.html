@@ -120,6 +120,25 @@ body{color:#fff}
 #budgets .budget-row{padding:18px 19px}
 #savings .savings-stats{padding:18px 19px}
 
+
+/* Paksa kartu total pemasukan dan pengeluaran sama seperti kartu saldo */
+#dashboard .summary-grid .stat-card:nth-child(3),
+#dashboard .summary-grid .stat-card:nth-child(4){
+  background:rgba(255,255,255,.18)!important;
+  border:1px solid rgba(255,255,255,.30)!important;
+  color:#fff!important;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+#dashboard .summary-grid .stat-card:nth-child(3) .stat-head,
+#dashboard .summary-grid .stat-card:nth-child(3) .stat-value,
+#dashboard .summary-grid .stat-card:nth-child(3) .stat-foot,
+#dashboard .summary-grid .stat-card:nth-child(4) .stat-head,
+#dashboard .summary-grid .stat-card:nth-child(4) .stat-value,
+#dashboard .summary-grid .stat-card:nth-child(4) .stat-foot{
+  color:#fff!important;
+}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar"><div class="brand"><span class="brand-mark">D</span>DompetKu</div><div class="side-label">MENU UTAMA</div>
