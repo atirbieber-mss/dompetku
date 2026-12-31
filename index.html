@@ -51,6 +51,49 @@ body{color:#fff}
 .main .stat-card:nth-child(3){background:rgba(36,182,139,.20)!important;border-color:rgba(36,182,139,.32)!important}
 .main .stat-card:nth-child(4){background:rgba(241,123,131,.20)!important;border-color:rgba(241,123,131,.34)!important}
 
+
+/* Revisi kotak mengikuti warna kotak Saldo saat ini */
+#dashboard .summary-grid .stat-card:nth-child(3),
+#dashboard .summary-grid .stat-card:nth-child(4){
+  background:#526ff0!important;
+  border-color:#526ff0!important;
+  color:#fff!important;
+}
+#dashboard .summary-grid .stat-card:nth-child(3) .stat-head,
+#dashboard .summary-grid .stat-card:nth-child(3) .stat-value,
+#dashboard .summary-grid .stat-card:nth-child(3) .stat-foot,
+#dashboard .summary-grid .stat-card:nth-child(4) .stat-head,
+#dashboard .summary-grid .stat-card:nth-child(4) .stat-value,
+#dashboard .summary-grid .stat-card:nth-child(4) .stat-foot{
+  color:#fff!important;
+}
+#budgets .budget-row{
+  background:#526ff0!important;
+  color:#fff!important;
+  border:1px solid #526ff0!important;
+  border-radius:13px;
+  padding:18px 19px;
+  box-shadow:0 4px 18px rgba(12,28,58,.10);
+}
+#budgets .budget-row b,
+#budgets .budget-row small,
+#budgets .budget-row .budget-total{
+  color:#fff!important;
+}
+#savings .savings-stats{
+  background:#526ff0!important;
+  color:#fff!important;
+  border:1px solid #526ff0!important;
+  border-radius:13px;
+  padding:18px 19px;
+  margin:18px 0;
+  box-shadow:0 4px 18px rgba(12,28,58,.10);
+}
+#savings .savings-stats small,
+#savings .savings-stats b{
+  color:#fff!important;
+}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar"><div class="brand"><span class="brand-mark">D</span>DompetKu</div><div class="side-label">MENU UTAMA</div>
